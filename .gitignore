@@ -58,9 +58,12 @@ staticfiles/
 ############################
 # Logs
 ############################
-logs/
-*.log
+# Ignore generated log files.
 
+*.log
+*.log.*
+
+!.gitkeep
 ############################
 # Coverage / Testing
 ############################
