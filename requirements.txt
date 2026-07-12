@@ -1,8 +1,60 @@
 # ==============================================================
 # CareerCompass+ATS AI
 # Official Runtime Dependencies
-# Chapter 1 – Repository Foundation
+# Based on Implementation Bible – Chapters 1 through 30
+# Python 3.11.9 | Django 5.x
 # ==============================================================
 
+# ----------------------------------------------------------------------
+# Django Core & Environment
+# ----------------------------------------------------------------------
+# Chapter 2, 3, 4: Foundation, Settings, Config
 Django>=5.2,<6.0
 python-dotenv>=1.1.0
+
+# ----------------------------------------------------------------------
+# Resume Parsing (Chapter 7, 8)
+# Multi-parser strategy: PDF + DOCX
+# ----------------------------------------------------------------------
+PyMuPDF>=1.24.0,<2.0.0      # Primary PDF parser
+pdfplumber>=0.11.0,<1.0.0   # Multi-column / complex PDFs
+PyPDF2>=3.0.0,<4.0.0        # PDF fallback parser
+python-docx>=1.1.0,<2.0.0   # DOCX parser
+
+# ----------------------------------------------------------------------
+# NLP & Machine Learning (Chapters 7, 8, 9)
+# Skill extraction, normalization, TF-IDF, Cosine Similarity
+# ----------------------------------------------------------------------
+spaCy>=3.7.0,<4.0.0         # NER, entity recognition, section detection
+scikit-learn>=1.5.0,<2.0.0  # TF-IDF vectorization, cosine similarity
+rapidfuzz>=3.9.0,<4.0.0     # Fuzzy matching for skill normalization
+
+# ----------------------------------------------------------------------
+# LLM Integration (Chapter 15 – AI Gateway)
+# Gemini API for professional explanations and coaching
+# ----------------------------------------------------------------------
+google-generativeai>=0.8.0,<1.0.0
+
+# ----------------------------------------------------------------------
+# API & Serialization (Chapter 20 – API Architecture)
+# ----------------------------------------------------------------------
+djangorestframework>=3.15.0,<4.0.0
+django-cors-headers>=4.4.0,<5.0.0   # Future mobile / frontend integration
+
+# ----------------------------------------------------------------------
+# Production Database (Chapter 19 – PostgreSQL Migration)
+# ----------------------------------------------------------------------
+psycopg2-binary>=2.9.0,<3.0.0       # Production PostgreSQL driver
+
+# ----------------------------------------------------------------------
+# Production Server (Chapter 23 – DevOps & Deployment)
+# ----------------------------------------------------------------------
+gunicorn>=21.0.0,<22.0.0            # WSGI HTTP server for production
+
+# ----------------------------------------------------------------------
+# Future / Optional Infrastructure (Chapter 18, 23)
+# Uncomment when scaling to background tasks & caching
+# ----------------------------------------------------------------------
+# celery>=5.3.0,<6.0.0
+# redis>=5.0.0,<6.0.0
+# django-redis>=5.4.0,<6.0.0

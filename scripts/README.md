@@ -2,62 +2,33 @@
 
 This directory contains project-level automation and maintenance utilities.
 
-Chapter 1 establishes the development infrastructure only. The scripts contained here are intended to assist development, validation, and maintenance without implementing any application business functionality.
+Chapter 2 introduces several new utilities to support the standardized development environment.
 
 ---
 
 ## Current Contents
-
-```
 scripts/
 
-├── __init__.py
+├── init.py
 ├── health_check.py
+├── bootstrap.py
+├── environment_validator.py
+├── dependency_validator.py
 └── README.md
-```
 
 ---
 
 ## Health Check
 
-The `health_check.py` utility verifies the foundational project setup.
+`health_check.py` performs a comprehensive validation of the project:
 
-Current validation includes:
+- Python version
+- Directory structure
+- Required files
+- Environment configuration
+- Dependency installation
 
-- Supported Python runtime
-- Repository structure
-- Required foundational files
+Run it with:
 
-It intentionally does **not** validate:
-
-- Database schema
-- Authentication
-- Intelligence Engines
-- AI Gateway
-- Services
-- Business logic
-
-Those belong to later implementation chapters.
-
----
-
-## Planned Future Utilities
-
-Future chapters may introduce utilities including:
-
-- bootstrap.py
-- migrate.py
-- seed.py
-- cleanup.py
-- backup.py
-- dependency_check.py
-
-These utilities are intentionally deferred.
-
----
-
-## Engineering Rule
-
-Development scripts exist to automate development tasks.
-
-They must never become part of the application's runtime business logic.
+```bash
+python scripts/health_check.py
