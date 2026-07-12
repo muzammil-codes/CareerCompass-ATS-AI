@@ -1,12 +1,10 @@
 """
-Security Configuration
+Security Configuration.
 
 Implementation Bible
 Chapter 2
 
-Contains security-related configuration shared across
-environments.
-
+Contains security-related configuration shared across environments.
 Production hardening will be expanded in later chapters.
 """
 

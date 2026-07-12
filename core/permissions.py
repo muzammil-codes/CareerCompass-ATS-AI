@@ -1,15 +1,13 @@
-"""
-Role-based access control helpers.
-"""
+"""Role-based access control helpers."""
 
-from typing import List
 
 
 class Role:
-    STUDENT = 'student'
-    FACULTY = 'faculty'
-    ADMIN = 'admin'
-    SUPER_ADMIN = 'super_admin'
+    """User role constants."""
+    STUDENT = "student"
+    FACULTY = "faculty"
+    ADMIN = "admin"
+    SUPER_ADMIN = "super_admin"
 
 
 def has_permission(user_role: str, required_role: str) -> bool:

@@ -309,3 +309,19 @@ Repository Foundation
 ## License
 
 This project is licensed under the MIT License.
+
+## Development Tools
+
+This project uses the following tools to maintain code quality:
+
+- **Black** – Code formatter (enforces PEP 8)
+- **Ruff** – Fast linter (replaces Flake8, isort, etc.)
+- **isort** – Import sorting (compatible with Black)
+- **pre-commit** – Git hooks to run checks automatically
+
+### Install Pre-commit Hooks
+
+After setting up the environment, run:
+
+```bash
+pre-commit install

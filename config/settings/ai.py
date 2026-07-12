@@ -1,5 +1,5 @@
 """
-AI Configuration
+AI Configuration.
 
 Implementation Bible
 Chapter 2

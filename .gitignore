@@ -132,3 +132,9 @@ backups/
 # Misc
 ############################
 *.sqlite3
+# Code quality caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/

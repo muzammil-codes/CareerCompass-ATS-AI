@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-Setup Apps Subdirectories
+Setup Apps Subdirectories.
 
 Creates missing Django application subdirectories inside apps/.
 Skips existing directories/files to preserve any manual work.
 """
 
-import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -22,7 +21,7 @@ APP_SUBDIRS = [
 ]
 
 # Template for __init__.py
-INIT_TEMPLATE = '"""{} App – Django application for {}."""\n'
+INIT_TEMPLATE = '"""{} App - Django application for {}."""\n'
 
 # Template for README.md
 README_TEMPLATE = """# {name} App
@@ -35,13 +34,13 @@ Django application for {description}.
 
 ## Files (to be implemented)
 
-- `views.py` – Thin views, delegating to services
-- `urls.py` – URL routing
-- `forms.py` – Validation forms
-- `models.py` – Data models (if any)
-- `admin.py` – Admin configuration
-- `templates/` – HTML templates
-- `tests/` – Unit tests
+- `views.py` - Thin views, delegating to services
+- `urls.py` - URL routing
+- `forms.py` - Validation forms
+- `models.py` - Data models (if any)
+- `admin.py` - Admin configuration
+- `templates/` - HTML templates
+- `tests/` - Unit tests
 """
 
 DESCRIPTIONS = {
@@ -54,6 +53,7 @@ DESCRIPTIONS = {
 
 
 def main():
+    """Create missing apps subdirectories and stub files."""
     print("=" * 60)
     print("Setting up apps subdirectories...")
     print("=" * 60)
@@ -62,7 +62,8 @@ def main():
     root_init = APPS_DIR / "__init__.py"
     if not root_init.exists():
         root_init.write_text(
-            '"""Django Applications Package – Contains all Django apps that handle HTTP requests and presentation."""\n'
+            '"""Django Applications Package - Contains all Django apps that '
+            'handle HTTP requests and presentation."""\n'
         )
         print("[✓] Created apps/__init__.py")
     else:
@@ -74,6 +75,7 @@ def main():
     for sub in APP_SUBDIRS:
         sub_path = APPS_DIR / sub
         description = DESCRIPTIONS.get(sub, sub.capitalize())
+        created_dir = False
 
         # 1. Create directory if missing
         if not sub_path.exists():
@@ -82,7 +84,6 @@ def main():
             created_dir = True
         else:
             print(f"[○] Directory apps/{sub}/ already exists (skipped)")
-            created_dir = False
 
         # 2. Create __init__.py if missing
         init_path = sub_path / "__init__.py"
@@ -96,7 +97,9 @@ def main():
         # 3. Create README.md if missing
         readme_path = sub_path / "README.md"
         if not readme_path.exists():
-            readme_path.write_text(README_TEMPLATE.format(name=sub.capitalize(), description=description))
+            readme_path.write_text(
+                README_TEMPLATE.format(name=sub.capitalize(), description=description)
+            )
             print(f"[✓] Created apps/{sub}/README.md")
             created_dir = True
         else:

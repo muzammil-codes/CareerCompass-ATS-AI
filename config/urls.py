@@ -1,5 +1,5 @@
 """
-CareerCompass+ATS AI
+CareerCompass+ATS AI.
 
 Root URL Configuration.
 

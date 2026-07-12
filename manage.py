@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-CareerCompass+ATS AI
+CareerCompass+ATS AI.
 
 Django administrative utility.
 
@@ -30,11 +30,8 @@ def main() -> None:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
         raise ImportError(
-            (
-                "Couldn't import Django. "
-                "Ensure it is installed and the virtual environment "
-                "is activated."
-            )
+            "Couldn't import Django. Ensure it is installed and the virtual "
+            "environment is activated."
         ) from exc
 
     execute_from_command_line(sys.argv)

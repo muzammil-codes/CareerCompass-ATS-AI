@@ -1,6 +1,4 @@
-"""
-General helper functions.
-"""
+"""General helper functions."""
 
 import hashlib
 
@@ -12,4 +10,4 @@ def generate_hash(content: str) -> str:
 
 def safe_filename(filename: str) -> str:
     """Sanitize a filename for safe storage."""
-    return ''.join(c for c in filename if c.isalnum() or c in '._-')
+    return "".join(c for c in filename if c.isalnum() or c in "._-")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-CareerCompass+ATS AI
+CareerCompass+ATS AI.
 
-Environment Validator
+Environment Validator.
 
 Implementation Bible
 Chapter 2 — Development Environment & Professional Setup
@@ -36,8 +36,8 @@ if str(PROJECT_ROOT) not in sys.path:
 # Set Django settings module before importing django
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
-import django
-from django.conf import settings
+import django  # noqa: E402
+from django.conf import settings  # noqa: E402
 
 
 class EnvironmentValidator:
@@ -76,7 +76,9 @@ class EnvironmentValidator:
             if VERSION[0] == 5:
                 self._log_ok(f"Django {'.'.join(map(str, VERSION[:2]))}")
             else:
-                self._log_error(f"Django {'.'.join(map(str, VERSION[:2]))} (expected 5.x)")
+                self._log_error(
+                    f"Django {'.'.join(map(str, VERSION[:2]))} (expected 5.x)"
+                )
         except ImportError:
             self._log_error("Django is not installed")
 
@@ -163,6 +165,7 @@ class EnvironmentValidator:
         print(f"[✗] {message}")
 
     def print_summary(self) -> None:
+        """Print a summary of validation results."""
         print("\nSummary:")
         if self.errors:
             print(f"  {len(self.errors)} error(s) found")

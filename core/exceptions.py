@@ -1,38 +1,29 @@
-"""
-Base exceptions for the project.
-"""
+"""Base exceptions for the project."""
 
 
-class CareerCompassException(Exception):
-    """Base exception for all project exceptions."""
-    pass
+class CareerCompassError(Exception):
+    """Base exception for all project errors."""
 
 
-class ConfigurationError(CareerCompassException):
+class ConfigurationError(CareerCompassError):
     """Raised when configuration is invalid."""
-    pass
 
 
-class ValidationError(CareerCompassException):
+class ValidationError(CareerCompassError):
     """Raised when input validation fails."""
-    pass
 
 
-class EngineError(CareerCompassException):
+class EngineError(CareerCompassError):
     """Base exception for Intelligence Engine errors."""
-    pass
 
 
 class ResumeParserError(EngineError):
     """Raised when resume parsing fails."""
-    pass
 
 
 class ATSCalculationError(EngineError):
     """Raised when ATS scoring fails."""
-    pass
 
 
-class AIServiceError(CareerCompassException):
+class AIServiceError(CareerCompassError):
     """Raised when AI service communication fails."""
-    pass

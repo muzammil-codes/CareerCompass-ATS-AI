@@ -1,20 +1,21 @@
 """
-Service Registry
+Service Registry.
 
 Central registry for all Intelligence Engine services.
 Allows services to be looked up by name, enabling loose coupling.
 """
 
-from typing import Dict, Optional, Type
+from typing import ClassVar
 
 
 class ServiceRegistry:
     """Singleton registry for services."""
 
     _instance = None
-    _services: Dict[str, object] = {}
+    _services: ClassVar[dict[str, object]] = {}
 
     def __new__(cls):
+        """Create singleton instance."""
         if cls._instance is None:
             cls._instance = super().__new__(cls)
         return cls._instance
@@ -23,7 +24,7 @@ class ServiceRegistry:
         """Register a service instance."""
         self._services[name] = service
 
-    def get(self, name: str) -> Optional[object]:
+    def get(self, name: str) -> object | None:
         """Retrieve a service by name."""
         return self._services.get(name)
 

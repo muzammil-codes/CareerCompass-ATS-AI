@@ -1,1 +1,4 @@
-"""Compass App – Django application for core intelligence integration and orchestration."""
+"""
+Compass App - Django application for core intelligence integration
+and orchestration.
+"""

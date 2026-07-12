@@ -1,6 +1,7 @@
 # ==============================================================
 # CareerCompass+ATS AI
 # Development Dependencies
+# Chapter 4 – Coding Standards & Development Rules
 # ==============================================================
 
 -r requirements.txt
@@ -9,17 +10,13 @@
 # Code Quality & Formatting (Chapter 4)
 # ----------------------------------------------------------------------
 black>=25.0.0
-ruff>=0.12.0          # Linter (replaces Flake8)
-isort>=5.13.0         # Import sorting
+ruff>=0.12.0
+isort>=5.13.0
+pre-commit>=3.7.0
 
 # ----------------------------------------------------------------------
-# Testing (Chapter 22 – Testing Framework)
+# Testing (Chapter 22)
 # ----------------------------------------------------------------------
 pytest>=8.4.0
 pytest-django>=4.11.0
-pytest-cov>=6.0.0     # Coverage reporting
-
-# ----------------------------------------------------------------------
-# Documentation (optional, for generating API docs)
-# ----------------------------------------------------------------------
-# sphinx>=8.0.0        # Future use
+pytest-cov>=6.0.0

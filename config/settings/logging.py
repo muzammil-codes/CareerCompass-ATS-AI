@@ -1,5 +1,5 @@
 """
-Logging Configuration
+Logging Configuration.
 
 Implementation Bible
 Chapter 2

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-CareerCompass+ATS AI
+CareerCompass+ATS AI.
 
-Dependency Validator
+Dependency Validator.
 
 Implementation Bible
 Chapter 2 — Development Environment & Professional Setup
@@ -96,27 +96,27 @@ def validate_dependencies() -> tuple[bool, list[str]]:
 
     version_mismatches = []
     for pkg, spec in all_required.items():
-        if pkg in installed and spec:
-            # Check if version satisfies spec (simple check)
-            # For simplicity, we only check exact equality if spec starts with ==
-            if spec.startswith("=="):
-                expected = spec[2:]
-                if installed[pkg] != expected:
-                    version_mismatches.append(
-                        f"{pkg} installed {installed[pkg]}, expected {expected}"
-                    )
+        if pkg in installed and spec and spec.startswith("=="):
+            expected = spec[2:]
+            if installed[pkg] != expected:
+                version_mismatches.append(
+                    f"{pkg} installed {installed[pkg]}, expected {expected}"
+                )
     if version_mismatches:
         messages.append(f"Version mismatches: {', '.join(version_mismatches)}")
 
     # Optional: detect extra installed packages not in requirements
     extras = [pkg for pkg in installed if pkg not in all_required]
     if extras:
-        messages.append(f"Extra packages installed (not in requirements): {', '.join(extras)}")
+        messages.append(
+    f"Extra packages installed (not in requirements): {', '.join(extras)}"
+)
 
     return (len(missing) == 0 and len(version_mismatches) == 0, messages)
 
 
 def main() -> NoReturn:
+    """Run the dependency validator."""
     print("=" * 70)
     print("CareerCompass+ATS AI — Dependency Validator")
     print("=" * 70)

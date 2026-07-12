@@ -1,8 +1,5 @@
-"""
-File storage abstractions.
-"""
+"""File storage abstractions."""
 
-import os
 from pathlib import Path
 
 
@@ -21,6 +18,6 @@ class ResumeStorage:
         user_dir = self.get_user_path(user_id)
         user_dir.mkdir(parents=True, exist_ok=True)
         filepath = user_dir / filename
-        with open(filepath, 'wb') as f:
+        with open(filepath, "wb") as f:
             f.write(content)
         return filepath

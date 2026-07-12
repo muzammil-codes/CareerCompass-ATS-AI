@@ -1,9 +1,8 @@
-"""
-Custom Django middleware.
-"""
+"""Custom Django middleware."""
+
+import time
 
 from django.http import HttpRequest, HttpResponse
-import time
 
 
 class RequestLoggingMiddleware:
@@ -13,8 +12,9 @@ class RequestLoggingMiddleware:
         self.get_response = get_response
 
     def __call__(self, request: HttpRequest) -> HttpResponse:
+        """Process the request and log execution time."""
         start_time = time.time()
         response = self.get_response(request)
-        duration = time.time() - start_time
-        # Log request (placeholder)
+        _duration = time.time() - start_time  # Reserved for future logging
+        # TODO: Add proper logging
         return response

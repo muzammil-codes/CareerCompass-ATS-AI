@@ -1,1 +1,1 @@
-"""Accounts App – User authentication and profile management."""
+"""Accounts App - Django application for user authentication and profile management."""

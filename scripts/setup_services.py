@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-Setup Services Subdirectories
+Setup Services Subdirectories.
 
 Creates missing subdirectories and stub files inside the services/ folder.
 Skips existing directories/files to preserve any manual work.
 """
 
-import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +27,7 @@ SUBDIRS = [
 ]
 
 # Default docstring for __init__.py
-INIT_TEMPLATE = '"""{name} Intelligence Engine – placeholder implementation."""\n'
+INIT_TEMPLATE = '"""{name} Intelligence Engine - placeholder implementation."""\n'
 
 # Default README.md content
 README_TEMPLATE = """# {name} Intelligence Service
@@ -41,14 +40,15 @@ Placeholder for the {name} Intelligence Engine implementation.
 
 ## Files (to be implemented)
 
-- `service.py` – Public interface
-- `constants.py` – Configuration constants
-- `exceptions.py` – Custom exceptions
-- `utils.py` – Helper functions
+- `service.py` - Public interface
+- `constants.py` - Configuration constants
+- `exceptions.py` - Custom exceptions
+- `utils.py` - Helper functions
 """
 
 
 def main():
+    """Create missing services subdirectories and stub files."""
     print("=" * 60)
     print("Setting up services subdirectories...")
     print("=" * 60)
@@ -57,7 +57,8 @@ def main():
     root_init = SERVICES_DIR / "__init__.py"
     if not root_init.exists():
         root_init.write_text(
-            '"""Services Package – Contains all Intelligence Engines and supporting business services."""\n'
+            '"""Services Package - Contains all Intelligence Engines and '
+            'supporting business services."""\n'
         )
         print("[✓] Created services/__init__.py")
     else:

@@ -1,10 +1,9 @@
 """
-Confidence Propagation System (CPS)
+Confidence Propagation System (CPS).
 
 Utilities for calculating and propagating confidence scores across engines.
 """
 
-from typing import Any, Dict
 
 
 def propagate_confidence(input_confidence: float, weight: float = 1.0) -> float:

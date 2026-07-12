@@ -1,7 +1,7 @@
 """
-CareerCompass+ATS AI
+CareerCompass+ATS AI.
 
-Base Django Configuration
+Base Django Configuration.
 
 Implementation Bible
 Chapter 2

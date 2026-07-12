@@ -1,7 +1,7 @@
 """
-CareerCompass+ATS AI
+CareerCompass+ATS AI.
 
-Compatibility Settings Module
+Compatibility Settings Module.
 
 Implementation Bible
 Chapter 2 — Development Environment & Professional Setup
@@ -20,4 +20,4 @@ All future configuration should be implemented inside:
 This module intentionally contains no configuration logic of its own.
 """
 
-from config.settings.development import *  # noqa: F401,F403
+from config.settings.development import *  # noqa: F403

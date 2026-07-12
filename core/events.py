@@ -1,19 +1,21 @@
 """
-Internal Event Bus
+Internal Event Bus.
 
 Publish-subscribe system for decoupling Intelligence Engines.
 """
 
-from typing import Callable, Dict, List
+from collections.abc import Callable
+from typing import ClassVar
 
 
 class EventBus:
     """Simple in-memory event bus."""
 
     _instance = None
-    _handlers: Dict[str, List[Callable]] = {}
+    _handlers: ClassVar[dict[str, list[Callable]]] = {}
 
     def __new__(cls):
+        """Create singleton instance."""
         if cls._instance is None:
             cls._instance = super().__new__(cls)
         return cls._instance
@@ -24,7 +26,7 @@ class EventBus:
             self._handlers[event_type] = []
         self._handlers[event_type].append(handler)
 
-    def publish(self, event_type: str, data: Dict) -> None:
+    def publish(self, event_type: str, data: dict) -> None:
         """Publish an event to all subscribed handlers."""
         for handler in self._handlers.get(event_type, []):
             handler(data)

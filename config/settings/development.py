@@ -1,5 +1,5 @@
 """
-Development Configuration
+Development Configuration.
 
 Implementation Bible
 Chapter 2
@@ -9,10 +9,8 @@ from __future__ import annotations
 
 import os
 
-from .base import *
-from .database import DATABASES
-from .logging import LOGGING
-from .security import *
+from .base import *  # noqa: F403
+from .security import *  # noqa: F403
 
 DEBUG = os.getenv(
     "DEBUG",

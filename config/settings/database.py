@@ -1,5 +1,5 @@
 """
-Database Configuration
+Database Configuration.
 
 Implementation Bible
 Chapter 2

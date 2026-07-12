@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-CareerCompass+ATS AI
+CareerCompass+ATS AI.
 
-Bootstrap Script
+Bootstrap Script.
 
 Implementation Bible
 Chapter 2 — Development Environment & Professional Setup
@@ -22,7 +22,6 @@ Responsibilities:
 
 from __future__ import annotations
 
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -34,12 +33,14 @@ ENV_FILE = PROJECT_ROOT / ".env"
 
 
 def print_header() -> None:
+    """Print the bootstrap header."""
     print("=" * 70)
     print("CareerCompass+ATS AI — Bootstrap")
     print("=" * 70)
 
 
 def print_status(message: str, success: bool = True) -> None:
+    """Print a status message with checkmark or cross."""
     status = "✓" if success else "✗"
     print(f"[{status}] {message}")
 
@@ -100,7 +101,7 @@ def ensure_env_file() -> bool:
 def run_health_check() -> bool:
     """Execute the project health check."""
     try:
-        result = subprocess.run(
+        subprocess.run(
             [sys.executable, "scripts/health_check.py"],
             cwd=PROJECT_ROOT,
             check=True,
@@ -114,6 +115,7 @@ def run_health_check() -> bool:
 
 
 def main() -> NoReturn:
+    """Run the bootstrap process."""
     print_header()
 
     steps = [
