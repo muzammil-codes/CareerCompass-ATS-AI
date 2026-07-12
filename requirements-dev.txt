@@ -1,0 +1,11 @@
+# ==============================================================
+# CareerCompass+ATS AI
+# Development Dependencies
+# ==============================================================
+
+-r requirements.txt
+
+black>=25.0.0
+ruff>=0.12.0
+pytest>=8.4.0
+pytest-django>=4.11.0

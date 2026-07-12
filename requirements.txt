@@ -1,0 +1,8 @@
+# ==============================================================
+# CareerCompass+ATS AI
+# Official Runtime Dependencies
+# Chapter 1 – Repository Foundation
+# ==============================================================
+
+Django>=5.2,<6.0
+python-dotenv>=1.1.0
